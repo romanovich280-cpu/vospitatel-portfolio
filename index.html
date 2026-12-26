@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интернет-портфолио воспитателя — Конкурс «Воспитатель года»</title>
+  <meta name="description" content="Конкурсное интернет-портфолио воспитателя дошкольного образования: педагогическое кредо, подход, РППС, награды, методическая копилка и отзывы родителей.">
+  <meta name="theme-color" content="#3D6351">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%233D6351'/%3E%3Cpath d='M18 42c4-14 14-22 28-24-2 14-10 24-24 28-2-1-3-2-4-4z' fill='%23FAF7F2'/%3E%3Cpath d='M20 44c6-6 12-12 20-18' stroke='%23B86B35' stroke-width='3' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к основному содержанию</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#hero" aria-label="На начало страницы">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 19c2-9 7-14 14-15-1 7-6 12-14 15z"/>
+            <path d="M5 19c4-4 7-7 11-10"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong id="brand-name">Портфолио воспитателя</strong>
+          <small id="brand-sub">Конкурс «Воспитатель года»</small>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+        <a href="#about">Обо мне</a>
+        <a href="#approach">Подход</a>
+        <a href="#achievements">Достижения</a>
+        <a href="#methodology">Копилка</a>
+        <a href="#parents">Отзывы</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-quiet btn-print" data-action="print" title="Распечатать или сохранить в PDF">
+          <span class="icon" data-icon="print" aria-hidden="true"></span>
+          <span class="btn-print-label">PDF</span>
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню навигации">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- 1. Первый экран (Визитка) -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop" aria-hidden="true">
+        <span class="orb orb-sage"></span>
+        <span class="orb orb-honey"></span>
+      </div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow eyebrow-pill" id="hero-badge">Конкурс «Воспитатель года»</p>
+          <h1 class="hero-title" id="hero-title">Портфолио воспитателя</h1>
+          <p class="hero-role" id="hero-role"></p>
+          <p class="hero-place" id="hero-place"></p>
+
+          <figure class="credo-card">
+            <figcaption class="credo-label">Педагогическое кредо</figcaption>
+            <blockquote id="hero-credo"></blockquote>
+          </figure>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#achievements">Достижения и грамоты</a>
+            <a class="btn btn-secondary" href="#methodology">Методическая копилка</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="portrait-frame" id="hero-portrait"></div>
+          <div class="portrait-note" id="hero-portrait-note"></div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats-strip" id="hero-stats" aria-label="Ключевые показатели"></div>
+      </div>
+    </section>
+
+    <!-- Опциональная видеовизитка (скрыта, пока videoGreeting.enabled !== true в content.js) -->
+    <section class="section section-warm" id="video" hidden aria-labelledby="video-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Знакомство</p>
+          <h2 id="video-title">Видеовизитка</h2>
+          <p class="section-lead" id="video-desc"></p>
+        </div>
+        <div class="video-shell" id="video-shell"></div>
+      </div>
+    </section>
+
+    <!-- 2. Обо мне и профессиональный путь -->
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="about-eyebrow">Обо мне</p>
+          <h2 id="about-title">Профессиональный путь и ценности</h2>
+          <p class="section-lead" id="about-lead"></p>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story">
+            <div class="prose" id="about-paragraphs"></div>
+            <div class="principles-grid" id="about-principles"></div>
+          </div>
+
+          <aside class="dossier-column" aria-label="Краткая профессиональная справка">
+            <div class="dossier-card">
+              <div class="card-kicker">
+                <span class="icon" data-icon="award" aria-hidden="true"></span>
+                <span>Справка педагога</span>
+              </div>
+              <dl class="dossier-list" id="about-dossier"></dl>
+            </div>
+
+            <div class="dossier-card dossier-card-sage">
+              <div class="card-kicker">
+                <span class="icon" data-icon="calendar" aria-hidden="true"></span>
+                <span>Последние курсы</span>
+              </div>
+              <ol class="timeline" id="about-timeline"></ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Педагогический подход и РППС -->
+    <section class="section section-sage" id="approach" aria-labelledby="approach-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="approach-eyebrow">Подход и среда</p>
+          <h2 id="approach-title">Как строится работа в группе</h2>
+          <p class="section-lead" id="approach-subtitle"></p>
+        </div>
+
+        <div class="pillars-grid" id="approach-pillars"></div>
+
+        <div class="rpps-panel">
+          <div class="rpps-head">
+            <p class="eyebrow" id="rpps-eyebrow">РППС группы</p>
+            <h3 id="rpps-title">Предметно-развивающая среда</h3>
+            <p id="rpps-desc"></p>
+          </div>
+          <div class="rpps-zones" id="rpps-zones"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Достижения и грамоты -->
+    <section class="section" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="achievements-eyebrow">Достижения</p>
+          <h2 id="achievements-title">Награды и профессиональное признание</h2>
+          <p class="section-lead" id="achievements-subtitle"></p>
+        </div>
+
+        <div class="tabs-bar" role="tablist" aria-label="Категории достижений" id="achievements-tabs"></div>
+        <div class="achievements-panels" id="achievements-panels"></div>
+      </div>
+    </section>
+
+    <!-- 5. Методическая копилка -->
+    <section class="section section-warm" id="methodology" aria-labelledby="methodology-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="methodology-eyebrow">Методическая копилка</p>
+          <h2 id="methodology-title">Авторские разработки и памятки</h2>
+          <p class="section-lead" id="methodology-subtitle"></p>
+        </div>
+
+        <div class="methodology-grid" id="methodology-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. Работа с родителями и отзывы -->
+    <section class="section" id="parents" aria-labelledby="parents-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="parents-eyebrow">Семья и детский сад</p>
+          <h2 id="parents-title">Партнёрство с родителями и отзывы</h2>
+          <p class="section-lead" id="parents-subtitle"></p>
+        </div>
+
+        <div class="formats-grid" id="parents-formats"></div>
+
+        <div class="reviews-block">
+          <h3 class="sub-heading">Отзывы родителей и коллег</h3>
+          <div class="reviews-grid" id="parents-reviews"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Фотогалерея «Будни и творчество» -->
+    <section class="section section-sage" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="gallery-eyebrow">Фотогалерея</p>
+          <h2 id="gallery-title">Будни, среда и творчество</h2>
+          <p class="section-lead" id="gallery-subtitle"></p>
+        </div>
+
+        <div class="privacy-callout">
+          <span class="icon" data-icon="check" aria-hidden="true"></span>
+          <p id="gallery-privacy"></p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Фильтр фотографий" id="gallery-filters"></div>
+        <div class="gallery-grid" id="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- 8. Обратная связь и контакты -->
+    <section class="section" id="contacts" aria-labelledby="contacts-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" id="contacts-eyebrow">Контакты</p>
+          <h2 id="contacts-title">Обратная связь</h2>
+          <p class="section-lead" id="contacts-subtitle"></p>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contact-card" id="contact-info"></div>
+
+          <div class="form-card">
+            <h3>Задать вопрос воспитателю</h3>
+            <p class="form-intro" id="form-intro">Напишите короткое сообщение — оно пригодится родителям, коллегам и членам жюри.</p>
+            <form id="contact-form" novalidate>
+              <div class="field">
+                <label for="f-name">Ваше имя</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Например, Анна Петровна">
+              </div>
+              <div class="field">
+                <label for="f-reply">Контакт для ответа (email или телефон)</label>
+                <input id="f-reply" name="reply" type="text" autocomplete="email" required placeholder="name@example.ru или телефон">
+              </div>
+              <div class="field">
+                <label for="f-message">Сообщение</label>
+                <textarea id="f-message" name="message" rows="4" required placeholder="Напишите ваш вопрос или отзыв..."></textarea>
+              </div>
+              <label class="checkbox-field">
+                <input id="f-consent" name="consent" type="checkbox" required>
+                <span>Согласен(на) на обработку указанных данных для ответа на обращение (ФЗ-152).</span>
+              </label>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="f-submit">Отправить обращение</button>
+              </div>
+              <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <strong id="footer-name">Интернет-портфолио воспитателя</strong>
+        <p id="footer-privacy"></p>
+        <p class="footer-copy">© <span id="footer-year">2026</span> • Подготовлено для конкурса «Воспитатель года»</p>
+      </div>
+      <div class="footer-actions">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="print">
+          <span class="icon" data-icon="print" aria-hidden="true"></span>
+          <span>Версия для печати / PDF</span>
+        </button>
+        <a class="btn btn-quiet btn-sm" href="#top">Наверх ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно: просмотр фото и грамот -->
+  <div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="modal-backdrop" data-close="lightbox"></div>
+    <div class="modal-dialog modal-lightbox">
+      <button type="button" class="modal-close" data-close="lightbox" aria-label="Закрыть просмотр">
+        <span class="icon" data-icon="close" aria-hidden="true"></span>
+      </button>
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Предыдущий элемент">
+          <span class="icon" data-icon="chevronLeft" aria-hidden="true"></span>
+        </button>
+        <div class="lightbox-media" id="lightbox-media"></div>
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Следующий элемент">
+          <span class="icon" data-icon="chevronRight" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="lightbox-caption">
+        <p class="lightbox-counter" id="lightbox-counter"></p>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-text"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно: краткий конспект из методической копилки -->
+  <div class="modal" id="method-modal" role="dialog" aria-modal="true" aria-labelledby="method-modal-title" hidden>
+    <div class="modal-backdrop" data-close="method-modal"></div>
+    <div class="modal-dialog modal-document">
+      <button type="button" class="modal-close" data-close="method-modal" aria-label="Закрыть карточку">
+        <span class="icon" data-icon="close" aria-hidden="true"></span>
+      </button>
+      <div id="method-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
