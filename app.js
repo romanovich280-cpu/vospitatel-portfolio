@@ -141,7 +141,8 @@
 
     setText("hero-badge", meta.contestBadge || "Конкурс «Воспитатель года»");
     setText("hero-title", edu.fullName || "Воспитатель детского сада");
-    setText("hero-role", edu.role || "");
+    const roleParts = [edu.role, edu.category].filter(Boolean);
+    setText("hero-role", roleParts.join(" • "));
     const placeParts = [edu.kindergarten, edu.city, edu.ageGroup].filter(Boolean);
     setText("hero-place", placeParts.join(" • "));
     setText("hero-credo", edu.credo || "");
@@ -999,10 +1000,91 @@
         spy.observe(s);
       });
     }
+  }
+
+  const PRINT_IMAGE_TIMEOUT_MS = 2500;
+
+  function markImagesEagerForPrint() {
+    document.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+      img.loading = "eager";
+    });
+  }
+
+  function decodeImageSafe(img) {
+    if (typeof img.decode !== "function") return Promise.resolve();
+    try {
+      return Promise.resolve(img.decode()).catch(function () {});
+    } catch (err) {
+      return Promise.resolve();
+    }
+  }
+
+  function waitForImageReady(img) {
+    if (img.complete) {
+      return img.naturalWidth > 0 ? decodeImageSafe(img) : Promise.resolve();
+    }
+
+    return new Promise(function (resolve) {
+      let done = false;
+      function onSettle(event) {
+        if (done) return;
+        done = true;
+        img.removeEventListener("load", onSettle);
+        img.removeEventListener("error", onSettle);
+        if (event && event.type === "load") {
+          decodeImageSafe(img).then(resolve);
+        } else {
+          resolve();
+        }
+      }
+      img.addEventListener("load", onSettle, { once: true });
+      img.addEventListener("error", onSettle, { once: true });
+    });
+  }
+
+  function prepareImagesForPrint() {
+    markImagesEagerForPrint();
+
+    const waits = Array.from(document.querySelectorAll("img")).map(waitForImageReady);
+    if (!waits.length) {
+      return Promise.resolve();
+    }
+
+    return new Promise(function (resolve) {
+      let settled = false;
+      let timer = null;
+
+      function finish() {
+        if (settled) return;
+        settled = true;
+        if (timer !== null) {
+          clearTimeout(timer);
+          timer = null;
+        }
+        resolve();
+      }
+
+      timer = setTimeout(finish, PRINT_IMAGE_TIMEOUT_MS);
+      Promise.all(waits).then(finish);
+    });
+  }
+
+  function initPrint() {
+    let inFlight = false;
+
+    window.addEventListener("beforeprint", markImagesEagerForPrint);
 
     document.querySelectorAll('[data-action="print"]').forEach(function (btn) {
       btn.addEventListener("click", function () {
-        window.print();
+        if (inFlight) return;
+        inFlight = true;
+        prepareImagesForPrint().finally(function () {
+          try {
+            window.print();
+          } finally {
+            inFlight = false;
+          }
+        });
       });
     });
   }
@@ -1044,5 +1126,6 @@
   renderContacts();
   initModals();
   initNavigation();
+  initPrint();
   initReveal();
 })();
